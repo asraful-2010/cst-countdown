@@ -1,48 +1,75 @@
-# CST Countdown (by Asraful)
+# CST Countdown
 
-ইনস্টল করা যায় এমন ওয়েব অ্যাপ (PWA)। ফন্ট, আইকন ও স্ক্রিপ্ট সব ফোল্ডারের ভেতরেই আছে, কোনো বিল্ড স্টেপ লাগে না। একবার খোলার পর ইন্টারনেট ছাড়াও চলে।
+A mobile-first exam countdown for the **1st-semester mid-term exams (December 2026)** of the Computer Science & Technology (CST) department, Dhaka Government Polytechnic Institute, Bangladesh.
 
-## ১. Vercel-এ ডিপ্লয়
+> ডিসেম্বর ২০২৬-এর ১ম সেমিস্টার মিডটার্ম পরীক্ষার জন্য একটি সহজ কাউন্টডাউন ওয়েব অ্যাপ। ফোনে অ্যাপ হিসেবে ইনস্টল করা যায়।
 
-### GitHub দিয়ে (সহজ ও স্থায়ী)
-1. GitHub-এ নতুন repository খুলে এই ফোল্ডারের সব ফাইল (`fonts`, `icons` ফোল্ডারসহ) আপলোড করুন।
-2. vercel.com এ Add New → Project চাপুন, repository বেছে Import করুন।
-3. Framework Preset "Other" রাখুন, Build Command ও Output Directory ফাঁকা রেখে Deploy চাপুন।
+This is a student-made project. It is **not** an official website of the institute.
 
-### কমান্ড লাইন দিয়ে
+## Features
+
+- Live countdown to the next exam (days, hours, minutes, seconds), calculated in Bangladesh time (UTC+06:00)
+- Full exam schedule with a status for each exam: upcoming, live now, or done
+- Today / tomorrow highlight and a study-gap view between exams
+- One-tap "Add to Google Calendar" for every exam
+- Light and dark theme
+- Installable as an app on phones (PWA), works offline after the first visit
+- Share button in the header
+- No tracking, no ads, no backend
+
+## Install on your phone
+
+1. Open the live site in Chrome on Android.
+2. Tap **ইনস্টল করুন** in the banner at the top.
+3. The app is added to your home screen.
+
+On iPhone, open the site in Safari, tap Share, then **Add to Home Screen**. If you opened the link inside Facebook or Messenger, open it in your browser first.
+
+The install button appears only on phones. It is hidden on desktop.
+
+## Project structure
+
 ```
-npm i -g vercel
-cd cst-countdown
-vercel --prod
+index.html            the whole app (HTML, CSS, JS)
+manifest.webmanifest  app name, colors, icons
+sw.js                 service worker (offline support)
+vercel.json           headers and caching for Vercel
+icons/                app icons
+fonts/                self-hosted fonts (Hind Siliguri, Anek Bangla, Space Grotesk)
 ```
 
-## ২. বন্ধুদের কাছে অ্যাপ হিসেবে পৌঁছানো
+There is no build step. It is plain static files.
 
-### Android: সরাসরি ইনস্টল (সবচেয়ে সহজ)
-লিংকটি Chrome-এ খুলুন। "অ্যাপ ইনস্টল" বোতাম দেখালে সেটি চাপুন, না দেখালে Chrome মেনু (⋮) → "Install app" বা "Add to Home screen"। হোম স্ক্রিনে আইকনসহ অ্যাপের মতো খুলবে।
+## Run locally
 
-### iPhone: Safari-তে লিংক খুলুন। ব্যানারের বোতাম চাপলে ধাপগুলো দেখাবে (Share → "Add to Home Screen")।
+Service workers need HTTP, not `file://`, so use a small local server:
 
-### Facebook বা Messenger-এর ভেতর থেকে খুললে
-ওই ভেতরের ব্রাউজারে ইনস্টল হয় না। মেনু (⋮) থেকে "Open in browser" চেপে Chrome বা Safari-তে খুলুন।
+```bash
+python3 -m http.server 8000
+```
 
-### Android APK ফাইল চাইলে
-1. উপরের ধাপে সাইট ডিপ্লয় করুন, যাতে একটি https লিংক পান।
-2. pwabuilder.com এ গিয়ে লিংকটি দিন, তারপর Package for stores → Android চাপুন।
-3. যে জিপ ফাইল আসবে, তার ভেতরে `.apk` ফাইল পাবেন। সেটি বন্ধুদের পাঠানো যাবে (তারা "Install unknown apps" চালু করলে ইনস্টল হবে)।
-4. APK-র সাইনিং কি (key) ফাইলটি সযত্নে সেভ রাখুন। পরে আপডেট দিতে লাগবে।
+Then open http://localhost:8000.
 
-## ৩. রুটিন বদলালে
-`index.html` খুলে `CFG` লেখা অংশ খুঁজুন। `exams` তালিকায় `name`, `bn`, `code`, `date` (YYYY-MM-DD) বদলান। সময় বদলালে `start` ও `end` বদলান।
-JavaScript বন্ধ থাকলে যে ছোট টেবিলটি দেখায় (`<noscript>` অংশ), সেটি আলাদা, তাই ওটাও হাতে বদলাতে হবে।
-বদলে নতুন করে ডিপ্লয় করলে `sw.js` নিজে থেকে নতুন সংস্করণ নেয় না। ডিপ্লয়ের আগে `sw.js`-এর প্রথম লাইনে `CACHE` নামের শেষের সংখ্যাটা একটু বদলে দিন।
+## Deploy to Vercel
 
-## ফাইল
-- `index.html`: পুরো সাইট
-- `manifest.webmanifest`, `sw.js`, `icons/`: ইনস্টল ও অফলাইন সাপোর্ট
-- `fonts/`: নিজস্ব ফন্ট (Hind Siliguri, Anek Bangla, Space Grotesk; SIL Open Font License)
-- `vercel.json`: সিকিউরিটি হেডার ও ক্যাশ নিয়ম
+1. Push this repository to GitHub.
+2. In Vercel, choose **Add New, then Project**, and import the repository.
+3. Set **Framework Preset** to `Other`. Leave the build command and output directory empty.
+4. Click **Deploy**.
 
-## মনে রাখার বিষয়
-- সময় ঢাকা (+06:00) ধরে হিসাব হয়। ডিভাইসের ঘড়ি ভুল থাকলে কাউন্টডাউনও ভুল দেখাবে।
-- পেজে Dhaka Polytechnic Institute-এর লোগো আছে। "ছাত্র-নির্মিত · অফিসিয়াল নয়" লেখাটি রাখুন। বেশি মানুষের মধ্যে ছড়ানোর আগে ইনস্টিটিউটের অনুমতি নিয়ে নিলে নিরাপদ।
+Every push to the main branch redeploys the site automatically.
+
+## Change the exam schedule
+
+Open `index.html` and find the `CFG` object near the top of the script. The `exams` list holds each exam's name, code and date. Exam time is set by `start` and `end` (currently 09:00 to 10:00), and the timezone by `offset` (`+06:00`).
+
+After editing dates, bump the cache version in `sw.js` so users get the new schedule on their next visit.
+
+## Notes
+
+- Always confirm dates against the official routine from the institute. If the routine changes, update the schedule.
+- The institute's name and seal are used only to identify the department this countdown is made for.
+
+## Credits
+
+Made by [Asraful](https://github.com/asraful-2010).
